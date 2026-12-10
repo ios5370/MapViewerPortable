@@ -1,0 +1,12 @@
+{
+  "provider": "OpenFreeMap + CARTO",
+  "styleUrl": "https://tiles.openfreemap.org/styles/liberty",
+  "lightStyleUrl": "https://tiles.openfreemap.org/styles/liberty",
+  "lightLabel": "OpenFreeMap Liberty",
+  "lightAttribution": "© OpenStreetMap contributors · © OpenFreeMap",
+  "darkStyleUrl": "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+  "darkLabel": "CARTO Dark Matter",
+  "darkAttribution": "© OpenStreetMap contributors · © CARTO",
+  "attribution": "© OpenStreetMap contributors · © OpenFreeMap",
+  "note": "Optional online mode. Requires internet. Offline mode remains the startup default. Light uses OpenFreeMap Liberty; Dark uses CARTO Dark Matter, both derived from OpenStreetMap data."
+}

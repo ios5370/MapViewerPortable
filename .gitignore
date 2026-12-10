@@ -1,0 +1,21 @@
+# Runtime and build output
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Large data that belongs in the portable app, not the repository
+Maps/*.pmtiles
+Maps/**/*.pmtiles
+Search/Addresses/*.bin
+Search/Repeaters/backups/
+Downloads/*
+!Downloads/.gitkeep
+
+# Per-user state, logs and temporary files
+UserData/
+*.log
+*.part
+*.tmp
+*.bak-*
+_staging_*

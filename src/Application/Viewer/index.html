@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Portable Map Viewer</title>
+  <link rel="stylesheet" href="../MapLibre/maplibre-gl.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.6 8.6 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .9-1 1.6v.5"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M12 21v-8M8 13a5 5 0 0 1 8 0M5 10a9 9 0 0 1 14 0"/><circle cx="12" cy="21" r="1.2"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 16 22 8l-6 8-4-1-3 4-1-5z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12A7 7 0 0 0 5 9c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-city" viewBox="0 0 24 24"><path d="M4 21V8l5-3v16M9 21V11l6-3v13M15 21V13l5-2v10M3 21h18M6 11h1M6 14h1M6 17h1M12 13h1M12 16h1M18 15h1M18 18h1"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.4-1L20 12M18 16a7 7 0 0 1-11.4 1L4 12"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12A7 7 0 0 0 5 9c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></symbol>
+  </svg>
+
+  <div id="map" class="map" aria-label="Map"></div>
+  <div class="map-shade" aria-hidden="true"></div>
+  <div class="load-bar" id="load-bar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn btn-icon" id="sidebar-toggle" type="button" title="Show or hide the sidebar" aria-label="Toggle sidebar">
+        <svg><use href="#i-menu"/></svg>
+      </button>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-map"/></svg></span>
+        <div class="brand-text">
+          <h1>Portable Map Viewer</h1>
+          <p id="brand-sub">Offline vector maps</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-actions">
+      <div class="mode-switch" id="status" data-state="idle" data-source="offline" role="group" aria-label="Map source">
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+        <button class="mode-option active" id="mode-offline-top" type="button">Offline</button>
+        <button class="mode-option" id="mode-online-top" type="button">Online</button>
+      </div>
+      <div class="mode-switch theme-switch" id="theme-switch" role="group" aria-label="Map style">
+        <button class="mode-option" id="theme-light" type="button">Light</button>
+        <button class="mode-option active" id="theme-dark" type="button">Dark</button>
+      </div>
+      <button class="btn btn-icon" id="spacewx-btn" type="button" title="Space weather" aria-label="Space weather">
+        <svg><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn-primary" id="download-btn" type="button" title="Download maps and search data">
+        <svg><use href="#i-download"/></svg><span>Maps &amp; data</span>
+      </button>
+      <button class="btn btn-icon" id="help-btn" type="button" title="Help" aria-label="Help">
+        <svg><use href="#i-help"/></svg>
+      </button>
+      <span class="sr-only" id="status-text" role="status" aria-live="polite">Starting…</span>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Map sidebar">
+    <div class="sidebar-head">
+      <div>
+        <span class="sidebar-kicker">Explore</span>
+        <strong id="sidebar-sub">Offline vector map</strong>
+      </div>
+      <button class="btn btn-icon small" id="sidebar-close" type="button" title="Hide sidebar" aria-label="Hide sidebar">
+        <svg><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-scroll">
+      <section class="search-section">
+        <div class="search-box" id="search-box">
+          <svg class="search-icon"><use href="#i-search"/></svg>
+          <input id="search-input" type="search" placeholder="Address, place, callsign, frequency, coordinates…" autocomplete="off" spellcheck="false" aria-label="Search">
+          <button id="search-clear" class="search-clear" type="button" hidden aria-label="Clear search"><svg><use href="#i-close"/></svg></button>
+        </div>
+        <div id="search-results" class="search-results" hidden></div>
+        <div class="search-hint" id="search-hint">Town, ZIP, callsign, frequency, address — or paste coordinates in almost any format.</div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-heading"><span>Layers</span><span class="side-kicker" id="layer-kicker"></span></div>
+        <div class="layer-row" id="repeater-row">
+          <span class="layer-icon repeaters"><svg><use href="#i-radio"/></svg></span>
+          <div class="layer-main">
+            <strong>Amateur repeaters</strong>
+            <small id="repeater-count">Not loaded</small>
+          </div>
+          <button class="filter-btn" id="repeater-filter-btn" type="button" title="Repeater filters" aria-label="Repeater filters"><svg><use href="#i-filter"/></svg></button>
+          <label class="switch"><input id="layer-repeaters" type="checkbox"><span></span></label>
+        </div>
+        <div class="filters" id="repeater-filters" hidden>
+          <div class="filter-group">
+            <span class="filter-label">Band</span>
+            <div class="chips" id="repeater-bands"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Status</span>
+            <label class="check"><input type="checkbox" id="rf-operational"> Operational only</label>
+            <label class="check"><input type="checkbox" id="rf-open"> Open / public</label>
+            <label class="check"><input type="checkbox" id="rf-emcomm"> ARES / RACES / SKYWARN</label>
+          </div>
+          <div class="filter-note" id="repeater-filter-note"></div>
+        </div>
+
+        <div class="layer-row" id="airport-row">
+          <span class="layer-icon airports"><svg><use href="#i-plane"/></svg></span>
+          <div class="layer-main">
+            <strong>Airports</strong>
+            <small id="airport-count">Not loaded</small>
+          </div>
+          <button class="filter-btn" id="airport-filter-btn" type="button" title="Airport filters" aria-label="Airport filters"><svg><use href="#i-filter"/></svg></button>
+          <label class="switch"><input id="layer-airports" type="checkbox"><span></span></label>
+        </div>
+        <div class="filters" id="airport-filters" hidden>
+          <div class="filter-group">
+            <span class="filter-label">Type</span>
+            <label class="check"><input type="checkbox" id="af-large" checked> Large</label>
+            <label class="check"><input type="checkbox" id="af-medium" checked> Medium</label>
+            <label class="check"><input type="checkbox" id="af-small" checked> Small</label>
+          </div>
+          <div class="filter-group">
+            <label class="check"><input type="checkbox" id="af-scheduled"> Scheduled service only</label>
+          </div>
+        </div>
+
+        <div class="layer-row" id="daynight-row">
+          <span class="layer-icon daynight"><svg><use href="#i-moon"/></svg></span>
+          <div class="layer-main">
+            <strong>Day / night shadow</strong>
+            <small id="daynight-note">Feathered terminator</small>
+          </div>
+          <label class="switch"><input id="layer-daynight-shadow" type="checkbox"><span></span></label>
+        </div>
+        <div class="layer-row" id="nightlights-row">
+          <span class="layer-icon nightlights"><svg><use href="#i-city"/></svg></span>
+          <div class="layer-main">
+            <strong>City night lights</strong>
+            <small>NASA Black Marble · fades past z3</small>
+          </div>
+          <label class="switch"><input id="layer-nightlights" type="checkbox"><span></span></label>
+        </div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-heading"><span>Data</span><span class="side-kicker" id="data-kicker"></span></div>
+        <button class="side-btn primary" id="open-download" type="button"><svg><use href="#i-download"/></svg><span>Maps &amp; search downloads</span></button>
+        <button class="side-btn" id="open-file" type="button"><svg><use href="#i-folder"/></svg><span>Open a .pmtiles file…</span></button>
+        <button class="side-btn" id="refresh-repeaters" type="button"><svg><use href="#i-refresh"/></svg><span>Refresh repeater snapshot</span></button>
+        <button class="side-btn" id="open-maps-folder" type="button"><svg><use href="#i-folder"/></svg><span>Open Maps folder</span></button>
+        <label class="check simulate-offline"><input type="checkbox" id="simulate-offline"> Simulate offline</label>
+        <div class="data-status" id="offline-note" hidden>Simulated offline: online tiles and live feeds are disabled.</div>
+        <div class="side-heading sub"><span>Local map tiles</span></div>
+        <div class="map-list" id="map-list"></div>
+        <div class="source-note" id="source-note"></div>
+        <div class="data-status" id="data-status"></div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-heading"><span>Search includes</span></div>
+        <div class="search-source" id="search-source-status"></div>
+      </section>
+
+      <section class="side-section legal">
+        <div class="side-heading"><span>Attribution</span></div>
+        <p id="sidebar-attribution">© OpenStreetMap contributors · Protomaps · ODbL</p>
+      </section>
+    </div>
+  </aside>
+
+  <div class="hud" id="hud" aria-hidden="true">
+    <div class="hud-row" id="hud-coords">lat — · lon —</div>
+    <div class="hud-row hud-dim" id="hud-zoom">zoom —</div>
+  </div>
+
+  <div class="map-ruler" id="map-ruler" aria-hidden="true">
+    <div class="ruler-bar" id="ruler-bar"></div>
+    <span class="ruler-label" id="ruler-label">—</span>
+  </div>
+
+  <div class="attribution" id="attribution">© OpenStreetMap contributors · Protomaps · ODbL</div>
+
+  <section class="welcome" id="welcome" hidden>
+    <div class="welcome-card">
+      <span class="welcome-icon" aria-hidden="true"><svg><use href="#i-map"/></svg></span>
+      <h2>Add a map</h2>
+      <p class="welcome-lead" id="welcome-lead">Download a map pack, or place a compatible <code>.pmtiles</code> file in the <code>Maps</code> folder.</p>
+      <button class="btn btn-primary btn-wide" id="welcome-download" type="button"><svg><use href="#i-download"/></svg><span>Open the download manager</span></button>
+      <button class="btn btn-wide" id="welcome-open" type="button"><svg><use href="#i-folder"/></svg><span>Open a .pmtiles file</span></button>
+      <p class="welcome-note">No map data is bundled. The viewer discovers any valid PMTiles archive in <code>Maps</code> automatically.</p>
+    </div>
+  </section>
+
+  <div class="detail-panel" id="detail-panel" hidden>
+    <div class="detail-head">
+      <div>
+        <span class="detail-kicker" id="detail-kicker">Details</span>
+        <h2 id="detail-title">—</h2>
+      </div>
+      <button class="btn btn-icon small" id="detail-close" type="button" title="Close details" aria-label="Close details"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="detail-body" id="detail-body"></div>
+    <div class="detail-actions" id="detail-actions"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden>
+    <span id="toast-text"></span>
+    <button class="toast-close" id="toast-close" type="button" aria-label="Dismiss"><svg><use href="#i-close"/></svg></button>
+  </div>
+
+  <dialog class="help" id="help-dialog">
+    <div class="help-head">
+      <div>
+        <span class="help-kicker">Portable Map Viewer</span>
+        <h2>Quick help</h2>
+      </div>
+      <button class="btn btn-icon" id="help-close" type="button" aria-label="Close help"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="help-body">
+      <h3>Maps</h3>
+      <p>The viewer scans the <code>Maps</code> folder for compatible <code>.pmtiles</code> archives. Put a file there manually, or use <b>Maps &amp; data</b> to download a preset. When several archives cover the same place, the viewer automatically uses the one with the most detail and falls back to the world archive outside its coverage.</p>
+      <h3>Search</h3>
+      <p>Search towns, ZIP codes, coordinates, callsigns, frequencies, repeaters, airports, addresses and businesses. Address and business search needs the optional offline search pack; towns and the radio/airport directories work without it.</p>
+      <h3>Coordinates</h3>
+      <p>The search box accepts decimal degrees, N/S/E/W, degrees-minutes-seconds, MGRS, UTM, Plus Codes, <code>geo:</code> URIs and Google Maps links. Examples: <code>40.7128, -74.0060</code>, <code>40°42'46"N 74°0'21"W</code>, <code>18SUJ2339407396</code>, <code>8FVC9G8F+6X</code>.</p>
+      <h3>Map gestures</h3>
+      <p>The map is fixed north with pan and zoom only. Use the toolbar and sidebar buttons for every action; no single-key shortcuts are active.</p>
+      <h3>Offline and online</h3>
+      <p>Offline mode reads the local PMTiles archives only. Online mode streams OpenFreeMap Liberty in light mode and CARTO Dark Matter in dark mode; it requires internet and is never used unless you select it.</p>
+      <h3>Attribution and licences</h3>
+      <p>Map data © OpenStreetMap contributors, rendered by Protomaps (ODbL). Repeater data from the Amateur Repeater Directory (CC0) and HearHam. Airports from OurAirports (public domain). Offline search uses GridPin sheets; the licence and source for each sheet are shown in the download manager and the <code>Licenses</code> folder.</p>
+      <p class="help-small">MapLibre GL JS · PMTiles · no telemetry, no remote fonts, no registry entries.</p>
+    </div>
+  </dialog>
+
+  <dialog class="spacewx" id="spacewx-dialog">
+    <div class="help-head sw-head">
+      <div class="sw-head-main">
+        <div>
+          <span class="help-kicker">NOAA SWPC</span>
+          <h2>Space weather</h2>
+          <p class="sw-sub">Live values require internet; offline shows no current information.</p>
+        </div>
+        <div class="sw-head-actions">
+          <button class="btn" id="spacewx-refresh" type="button"><svg><use href="#i-refresh"/></svg><span>Refresh</span></button>
+          <a class="btn" href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener"><svg><use href="#i-external"/></svg><span>NOAA SWPC</span></a>
+        </div>
+      </div>
+      <button class="btn btn-icon" id="spacewx-close" type="button" aria-label="Close space weather"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="spacewx-body">
+      <div class="spacewx-status" id="spacewx-status">Loading current values…</div>
+      <div class="spacewx-grid" id="spacewx-grid"></div>
+      <div class="sw-images">
+        <figure class="sw-image-card">
+          <div class="sw-image-frame sun">
+            <img id="spacewx-sun-img" alt="Latest SDO image of the Sun at 193 angstroms">
+            <span class="sw-image-fallback">Loading image…</span>
+          </div>
+          <figcaption><strong>The Sun · EUV</strong><span>SDO AIA 193 Å</span></figcaption>
+        </figure>
+        <figure class="sw-image-card">
+          <div class="sw-image-frame">
+            <img id="spacewx-aurora-img" alt="NOAA OVATION aurora forecast for the northern hemisphere">
+            <span class="sw-image-fallback">Loading image…</span>
+          </div>
+          <figcaption><strong>Aurora forecast</strong><span>NOAA OVATION · north</span></figcaption>
+        </figure>
+        <figure class="sw-image-card">
+          <div class="sw-image-frame corona">
+            <img id="spacewx-corona-img" alt="SOHO LASCO C2 coronagraph image of the solar corona">
+            <span class="sw-image-fallback">Loading image…</span>
+          </div>
+          <figcaption><strong>Corona · LASCO C2</strong><span>SOHO coronagraph</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </dialog>
+
+  <input id="file-input" type="file" accept=".pmtiles,application/octet-stream" hidden>
+
+  <script>
+    // Windows 10/11 can ship a Chromium/Edge build without this newer API.
+    // pmtiles.js calls it on every tile request; without the polyfill the
+    // offline map renders as a blank background.
+    if (window.AbortSignal && !AbortSignal.prototype.throwIfAborted) {
+      AbortSignal.prototype.throwIfAborted = function () {
+        if (this.aborted) throw new DOMException('Aborted', 'AbortError');
+      };
+    }
+  </script>
+  <script src="../MapLibre/pmtiles.js"></script>
+  <script src="../MapLibre/maplibre-gl.js"></script>
+  <script src="../MapLibre/mgrs.js"></script>
+  <script src="../MapLibre/utm.js"></script>
+  <script src="../MapLibre/openlocationcode.js"></script>
+  <script src="styles-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Maps &amp; data · Portable Map Viewer</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="download.css">
+</head>
+<body class="dl-body">
+  <header class="dl-topbar">
+    <a class="btn" href="index.html"><span>←</span><span>Map</span></a>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></span>
+      <div class="brand-text">
+        <h1>Maps &amp; data</h1>
+        <p id="build-line">Discovering the latest Protomaps build…</p>
+      </div>
+    </div>
+    <div class="dl-system" id="system-line">Checking disk space…</div>
+  </header>
+
+  <main class="dl-main">
+    <section class="dl-hero">
+      <div>
+        <span class="dl-kicker">Portable Map Viewer</span>
+        <h2>Download Maps</h2>
+        <p>Every archive is a normal <code>.pmtiles</code> file. The viewer discovers it in <code>Maps</code> automatically. Downloads are staged, verified, and only replace the old file after verification succeeds.</p>
+      </div>
+      <div class="dl-hero-actions">
+        <button class="btn" id="open-maps-folder" type="button">Open Maps folder</button>
+        <button class="btn" id="rescan" type="button">Rescan maps</button>
+      </div>
+    </section>
+
+    <div class="dl-grid">
+      <section class="dl-card">
+        <div class="dl-card-head">
+          <div><span class="dl-step">1</span><h3>Choose a map</h3></div>
+          <span class="dl-badge" id="preset-badge">approx. size</span>
+        </div>
+        <p class="dl-muted">Sizes are measured from a dry run against the current Protomaps build. They are approximate; nothing is downloaded until you press the button.</p>
+        <div id="presets" class="preset-list"></div>
+
+        <div class="estimate-box" id="map-estimate">Choose a preset to see its storage estimate.</div>
+      </section>
+
+      <section class="dl-card">
+        <div class="dl-card-head">
+          <div><span class="dl-step">2</span><h3>Optional search data</h3></div>
+          <button class="btn small" id="select-na" type="button">North America pack</button>
+        </div>
+        <p class="dl-muted">Addresses, businesses and landmarks use GridPin sheets. They work fully offline after download. The worldwide towns file is small and makes the search useful outside North America.</p>
+        <div id="search-sheets" class="sheet-list"></div>
+        <div class="estimate-box" id="search-total">Calculating sheet sizes…</div>
+      </section>
+    </div>
+
+    <section class="dl-summary" id="summary">
+      <div class="dl-summary-main">
+        <span class="dl-kicker">Selected</span>
+        <strong id="summary-title">—</strong>
+        <span id="summary-detail" class="dl-muted">—</span>
+      </div>
+      <div class="dl-summary-space">
+        <span id="space-label">Free space</span>
+        <strong id="space-value">—</strong>
+      </div>
+      <button class="btn btn-primary dl-start" id="start-download" type="button">Download selected</button>
+    </section>
+
+    <section class="dl-card dl-jobs-card">
+      <div class="dl-card-head">
+        <div><span class="dl-step">3</span><h3>Progress</h3></div>
+        <button class="btn small" id="refresh-jobs" type="button">Refresh</button>
+      </div>
+      <div id="jobs" class="job-list"><p class="dl-muted">No download is running.</p></div>
+    </section>
+
+    <section class="dl-card">
+      <div class="dl-card-head">
+        <div><span class="dl-step">✓</span><h3>Maps already on this drive</h3></div>
+        <span class="dl-badge" id="map-count">0</span>
+      </div>
+      <div id="existing-maps" class="existing-list"></div>
+      <p class="dl-muted manual-note">Manual placement is supported: copy any compatible Protomaps <code>.pmtiles</code> file into <code>Maps</code> (or a subfolder) and press <b>Rescan maps</b>. The viewer never modifies your archive.</p>
+    </section>
+
+    <section class="dl-card dl-notes">
+      <h3>Licences &amp; attribution</h3>
+      <p><b>Protomaps basemap:</b> © OpenStreetMap contributors, rendered by Protomaps, ODbL 1.0. Keep the attribution visible in the viewer and in screenshots.</p>
+      <p><b>GridPin search sheets:</b> the engine is Apache-2.0. Address sheets come from Overture / national registries; place sheets from Overture; the world towns sheet is ODbL. The free sheets are static builds intended for personal and evaluation use. This package is a personal gift, not a commercial redistribution. Each sheet's source and licence are recorded inside the sheet and in the <code>Licenses</code> folder.</p>
+      <p><b>Repeaters:</b> Amateur Repeater Directory (CC0-1.0) and HearHam public listings. Verify access and operational status before relying on a listing.</p>
+      <p><b>Airports:</b> OurAirports, public domain. <b>Towns/ZIPs:</b> GeoNames, CC BY 4.0.</p>
+      <p class="dl-small">No telemetry. No remote fonts. No registry entries. Everything is relative to this folder.</p>
+    </section>
+  </main>
+
+  <script src="download.js"></script>
+</body>
+</html>

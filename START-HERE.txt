@@ -1,0 +1,86 @@
+PORTABLE MAP VIEWER — START HERE
+================================
+
+This is a map viewer that runs from a folder or USB flash drive. There is
+nothing to install and no account to create. Maps are downloaded inside the
+app the first time you use it.
+
+WHAT YOU NEED
+-------------
+- A Windows 10 or Windows 11 computer.
+- A USB drive or folder with enough free space. The app is about 150 MB.
+  The recommended U.S. + World map pack is about 52 GB, and the U.S.
+  address/business search data is about 3 GB. Use a 64 GB or larger drive;
+  128 GB is better. The full-world maximum pack needs about 131 GB.
+- A writable drive that is not write-protected.
+- Internet access for the first map download. After that, maps work offline.
+
+FLASH DRIVE FORMAT
+------------------
+Use exFAT (recommended) or NTFS. Do NOT use FAT32: it cannot store a single
+file larger than 4 GB, and the map archive is much larger than that.
+
+Formatting erases the drive, so back up anything on it first. In Windows:
+open File Explorer, right-click the drive, choose Format, select exFAT, and
+click Start.
+
+STEP BY STEP
+------------
+1. Download MapViewerPortable.zip.
+
+2. Plug in the USB drive. If it is new or you can erase it, format it as
+   exFAT. Otherwise make sure it has enough free space.
+
+3. Open the downloaded zip and EXTRACT it to the drive. Do not run the
+   program from inside the zip. You should get a folder named
+   MapViewerPortable on the drive.
+
+4. Open that folder and double-click Launch Map Viewer.exe.
+
+5. If Windows shows "Windows protected your PC", click More info, then
+   Run anyway. The app is not code-signed, so this warning is normal.
+
+6. A small black console window opens and your browser opens the viewer.
+   Keep the console window open while you use the map. If the browser does
+   not open, type the http://127.0.0.1:... address printed in the console
+   into Edge, Chrome or Firefox.
+
+7. On the first run, the download manager opens. Choose "United States Max +
+   World Medium". Leave "United States addresses" and "United States
+   businesses & landmarks" checked. Press "Download selected".
+
+8. Leave the console window open while it downloads. The app shows progress,
+   verifies the file and installs it. This can take a while on a slow
+   connection.
+
+9. When it finishes, close the download manager tab and use the map. To stop
+   the app, close the small console window.
+
+IF SOMETHING GOES WRONG
+-----------------------
+- Browser did not open: copy the http://127.0.0.1:... address from the
+  console into your browser.
+
+- "Windows protected your PC": click More info, then Run anyway. The source
+  code is available in the GitHub repository.
+
+- "Not enough space": delete old maps or .bak-... backup files, or use a
+  larger drive.
+
+- A file will not copy or is too large: the drive is FAT32. Reformat it as
+  exFAT, then extract again.
+
+- The drive is read-only: copy the folder to a writable drive. The app needs
+  to write maps and settings.
+
+- No internet on the first run: the viewer still opens, but map downloads
+  need a connection. Once installed, offline mode needs no internet.
+
+- You moved the folder or changed the drive letter: this is fine. Open the
+  new folder and double-click Launch Map Viewer.exe. No paths are
+  hard-coded.
+
+LICENCES
+--------
+Map data (c) OpenStreetMap contributors, ODbL. See the Licenses folder for
+third-party notices. The application code is MIT licensed.

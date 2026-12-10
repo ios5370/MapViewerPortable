@@ -1,0 +1,19 @@
+NASA Black Marble 2016 night lights
+===================================
+
+Image: BlackMarble_2016_3km.jpg (13500 x 6750)
+Source: https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg
+Author: NASA Earth Observatory, using Suomi NPP VIIRS data from Miguel Roman,
+NASA Goddard Space Flight Center.
+Status: Public domain in the United States (NASA material is not protected by
+copyright unless noted). NASA logos/insignia are not included.
+
+The image was processed for Digital Lifeboat into a 4096 x 2048 RGBA Web
+Mercator overlay. The blue airglow/land tint was removed, warm city-light
+intensity was isolated, and a small bloom was added. The runtime multiplies
+this alpha by the local solar terminator, so lights appear only on the night
+side and fade through twilight.
+
+This is an aesthetic city-lights layer derived from a 2016 annual composite.
+It is not real-time lighting, an official light-pollution measurement, or a
+safety-of-life navigation dataset.
